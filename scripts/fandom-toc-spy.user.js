@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Fandom TOC scroll spy
 // @namespace   github.com/teidesu/browser-customizations
-// @version     1.2.0
+// @version     1.3.0
 // @description Highlights the current section in the table of contents
 // @match       https://*.fandom.com/wiki/*
 // @grant       GM_addStyle
@@ -37,10 +37,7 @@ if (toc) {
     .map((link) => ({ link, target: document.getElementById(decodeURIComponent(link.hash.slice(1))) }))
     .filter((e) => e.target)
 
-  let active = null
-  let scheduled = false
-  const update = () => {
-    scheduled = false
+  const findCurrentEntry = () => {
     const maxScroll = document.documentElement.scrollHeight - innerHeight
     const zone = Math.min(innerHeight, maxScroll)
     const progress = zone > 0 ? Math.min(1, Math.max(0, 1 - (maxScroll - scrollY) / zone)) : 0
@@ -50,6 +47,20 @@ if (toc) {
       if (entry.target.getBoundingClientRect().top > threshold) break
       current = entry
     }
+    return current
+  }
+
+  const findHashEntry = () => {
+    const id = decodeURIComponent(location.hash.slice(1))
+    return entries.find((e) => e.target.id === id) ?? null
+  }
+
+  let pinned = findHashEntry()
+  let active = null
+  let scheduled = false
+  const update = () => {
+    scheduled = false
+    const current = pinned ?? findCurrentEntry()
     if (current === active) return
     active?.link.classList.remove('toc-spy-active')
     active = current
@@ -70,10 +81,25 @@ if (toc) {
     }
   }
 
-  addEventListener('scroll', () => {
+  const scheduleUpdate = () => {
     if (scheduled) return
     scheduled = true
     requestAnimationFrame(update)
-  }, { passive: true })
+  }
+
+  for (const type of ['wheel', 'touchmove', 'keydown', 'mousedown']) {
+    addEventListener(type, () => {
+      pinned = null
+    }, { passive: true, capture: true })
+  }
+  toc.addEventListener('click', (e) => {
+    pinned = entries.find((entry) => entry.link === e.target.closest('a')) ?? pinned
+    scheduleUpdate()
+  })
+  addEventListener('hashchange', () => {
+    pinned = findHashEntry()
+    scheduleUpdate()
+  })
+  addEventListener('scroll', scheduleUpdate, { passive: true })
   update()
 }
