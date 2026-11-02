@@ -18,7 +18,7 @@ if (!url || !files.length || styles.length + scripts.length !== files.length) {
 }
 
 function runAgentBrowser(args: string[], input?: string) {
-  const res = spawnSync('agent-browser', args, { input, encoding: 'utf8' })
+  const res = spawnSync('agent-browser', args, { input, encoding: 'utf8', cwd: root })
   if (res.status !== 0) throw new Error(`agent-browser ${args.join(' ').slice(0, 200)}\n${res.stdout}${res.stderr}`)
   return res.stdout.trim()
 }
@@ -52,7 +52,7 @@ async function downloadExtension({ name, repo, asset }: (typeof extensions)[numb
 }
 
 function prepareExtensions(): Record<string, string> | null {
-  runAgentBrowser([...launchArgs, 'open', 'chrome://extensions'])
+  runAgentBrowser(['open', 'chrome://extensions'])
   return evaluateInPage(`(async () => {
     const infos = await chrome.developerPrivate.getExtensionsInfo()
     const ids = {}
@@ -68,8 +68,7 @@ function prepareExtensions(): Record<string, string> | null {
   })()`)
 }
 
-const extensionDirs = await Promise.all(extensions.map(downloadExtension))
-const launchArgs = ['--profile', join(root, '.browser-profile'), ...extensionDirs.flatMap((d) => ['--extension', d])]
+await Promise.all(extensions.map(downloadExtension))
 let ids = prepareExtensions()
 if (!ids) {
   runAgentBrowser(['close'])

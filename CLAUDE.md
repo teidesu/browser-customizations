@@ -20,7 +20,7 @@ Always verify in a real browser before reporting done:
 pnpm try <url> scripts/foo.user.js [styles/bar.user.css ...]
 ```
 
-This launches the default `agent-browser` session with real Violentmonkey and Stylus (latest releases, downloaded once into `.extensions/`) and a persistent profile (`.browser-profile/`), installs/updates the given files in the extensions, then opens `<url>`. Rerun after every edit; reinstalling updates in place (matched by `@name` + `@namespace`). Install errors (bad metadata, parse errors) fail the command.
+The browser is Helium (not Chrome for Testing, which many sites block) with real Violentmonkey and Stylus (latest releases, downloaded once into `.extensions/`) and a persistent profile (`.browser-profile/`), configured in `agent-browser.json`, so any `agent-browser` command run from the repo root launches that setup. `pnpm try` downloads the extensions if missing, launches/reuses the default session, installs/updates the given files in the extensions, then opens `<url>`. Rerun after every edit; reinstalling updates in place (matched by `@name` + `@namespace`). Install errors (bad metadata, parse errors) fail the command.
 
 Then inspect with `agent-browser` (load the `agent-browser` skill if unfamiliar):
 
@@ -34,4 +34,4 @@ agent-browser needs to run outside the sandbox.
 
 The profile keeps everything installed so far. If a stale script/style interferes (e.g. after a rename), remove it via the extension UI (`chrome-extension://<id>/manage.html` for Stylus, `.../options/index.html` for Violentmonkey) or delete `.browser-profile/`.
 
-If a page needs login, ask the user to run `AGENT_BROWSER_HEADED=1 pnpm try <url> <file>` (after `agent-browser close`) and log in in the window; the profile keeps the session.
+The browser window is visible. If a page needs login, ask the user to log in in that window; the profile keeps the session.
