@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Fandom UX
 // @namespace   github.com/teidesu/browser-customizations
-// @version     2.2.0
+// @version     2.3.0
 // @description Debloated Fandom wikis: compact layout, TOC sidebar with scroll spy, better search
 // @match       https://*.fandom.com/*
 // @grant       none
@@ -102,6 +102,13 @@ const CSS = `
 
   .mw-parser-output :is(h1, h2, h3, h4, h5, h6, .mw-headline) {
     scroll-margin-top: 60px;
+  }
+
+  .page-content .mw-parser-output :is(p, li, dd, dt, td, th, figcaption, blockquote, .pi-data-value, [role="note"]) a:not(:has(img), #toc a, .mw-editsection a) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
   }
 
   .mw-parser-output > #toc {
