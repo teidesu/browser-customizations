@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "try": "node tools/try.ts"
+    "try": "node tools/try.ts",
+    "login": "node tools/login.ts"
   }
 }

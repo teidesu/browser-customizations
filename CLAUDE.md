@@ -34,4 +34,4 @@ agent-browser needs to run outside the sandbox.
 
 The profile keeps everything installed so far. If a stale script/style interferes (e.g. after a rename), remove it via the extension UI (`chrome-extension://<id>/manage.html` for Stylus, `.../options/index.html` for Violentmonkey) or delete `.browser-profile/`.
 
-The browser window is visible. If a page needs login, ask the user to log in in that window; the profile keeps the session.
+If a page needs login, ask the user to run `! pnpm login <url>`: it closes the automated session and opens Helium on the same profile without automation attached (bot checks like Turnstile block logins in the automated window). The user logs in and quits it, then rerun `pnpm try`; the profile keeps the cookies.
