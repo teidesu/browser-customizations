@@ -1,5 +1,9 @@
 {
   "executablePath": "/Applications/Helium.app/Contents/MacOS/Helium",
   "profile": "./.browser-profile",
-  "extensions": ["./.extensions/Violentmonkey", "./.extensions/Stylus"]
+  "extensions": [
+    "./.extensions/Violentmonkey",
+    "./.extensions/Stylus"
+  ],
+  "args": "--disable-blink-features=AutomationControlled"
 }
