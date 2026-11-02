@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Fandom TOC scroll spy
 // @namespace   github.com/teidesu/browser-customizations
-// @version     1.1.0
+// @version     1.2.0
 // @description Highlights the current section in the table of contents
 // @match       https://*.fandom.com/wiki/*
 // @grant       GM_addStyle
@@ -41,9 +41,13 @@ if (toc) {
   let scheduled = false
   const update = () => {
     scheduled = false
-    let current = null
+    const maxScroll = document.documentElement.scrollHeight - innerHeight
+    const zone = Math.min(innerHeight, maxScroll)
+    const progress = zone > 0 ? Math.min(1, Math.max(0, 1 - (maxScroll - scrollY) / zone)) : 0
+    const threshold = 80 + (innerHeight - 80) * progress
+    let current = entries[0] ?? null
     for (const entry of entries) {
-      if (entry.target.getBoundingClientRect().top > 80) break
+      if (entry.target.getBoundingClientRect().top > threshold) break
       current = entry
     }
     if (current === active) return
