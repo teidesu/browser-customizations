@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Fandom debloat
 @namespace      github.com/teidesu/browser-customizations
-@version        1.2.0
+@version        1.2.1
 @description    Denser, cleaner Fandom wikis: one compact header, no rails, full-width content
 @preprocessor   default
 ==/UserStyle== */
@@ -52,6 +52,7 @@
     display: block !important;
     margin-top: 8px !important;
     padding: 0 !important;
+    border-top: none !important;
   }
 
   .page__main {
