@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Fandom UX
 // @namespace   github.com/teidesu/browser-customizations
-// @version     2.1.3
+// @version     2.2.0
 // @description Debloated Fandom wikis: compact layout, TOC sidebar with scroll spy, better search
 // @match       https://*.fandom.com/*
 // @grant       none
@@ -525,7 +525,26 @@ new MutationObserver(() => {
   })
 }).observe(document, { childList: true, subtree: true })
 
+function addPrerenderRules() {
+  if (!HTMLScriptElement.supports?.('speculationrules')) return
+  const script = document.createElement('script')
+  script.type = 'speculationrules'
+  script.textContent = JSON.stringify({
+    prerender: [{
+      where: {
+        and: [
+          { href_matches: '/wiki/*', relative_to: 'document' },
+          { not: { selector_matches: 'a[href*="?"], a[href*="Special:"], a[href^="#"], a.new' } },
+        ],
+      },
+      eagerness: 'moderate',
+    }],
+  })
+  document.head.append(script)
+}
+
 function setupPage() {
+  addPrerenderRules()
   setupTocSpy()
   addResultThumbnails()
   restoreLocalProgress()
