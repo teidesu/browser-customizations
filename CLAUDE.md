@@ -32,6 +32,6 @@ Then inspect with `agent-browser` (load the `agent-browser` skill if unfamiliar)
 
 agent-browser needs to run outside the sandbox.
 
-The profile keeps everything installed so far. If a stale script/style interferes (e.g. after a rename), remove it via the extension UI (`chrome-extension://<id>/manage.html` for Stylus, `.../options/index.html` for Violentmonkey) or delete `.browser-profile/`.
+The profile keeps everything installed so far. `pnpm try` also uninstalls entries whose `@namespace` is used by a repo file but whose `@name` no longer exists in the repo (renamed/merged/deleted files). Anything else stale can be removed via the extension UI (`chrome-extension://<id>/manage.html` for Stylus, `.../options/index.html` for Violentmonkey) or by deleting `.browser-profile/`.
 
 Avoid needless reloads on bot-protected sites (Cloudflare challenges kick in fast). If a page needs login or shows a challenge, ask the user to run `! pnpm login <url>`: it closes the automated session and opens Helium on the same profile without automation attached (bot checks like Turnstile fail in the automated window). The user logs in and quits it, then rerun `pnpm try`; the profile keeps the cookies.

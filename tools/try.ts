@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
-import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
 const root = join(import.meta.dirname, '..')
@@ -68,7 +68,27 @@ function prepareExtensions(): Record<string, string> | null {
   })()`)
 }
 
+async function readRepoMetadata() {
+  const result: { name: string; namespace: string }[] = []
+  for (const dir of ['scripts', 'styles']) {
+    for (const file of await readdir(join(root, dir)).catch(() => [])) {
+      const source = await readFile(join(root, dir, file), 'utf8')
+      const name = source.match(/^\s*(?:\/\/)?\s*@name\s+(.+?)\s*$/m)?.[1]
+      const namespace = source.match(/^\s*(?:\/\/)?\s*@namespace\s+(.+?)\s*$/m)?.[1]
+      if (name && namespace) result.push({ name, namespace })
+    }
+  }
+  return result
+}
+
+function printNonEmpty(text: string) {
+  if (text) console.log(text)
+}
+
 await Promise.all(extensions.map(downloadExtension))
+const repoMetadata = await readRepoMetadata()
+const repoNamespaces = JSON.stringify([...new Set(repoMetadata.map((m) => m.namespace))])
+const repoKeys = JSON.stringify(repoMetadata.map((m) => `${m.namespace}\n${m.name}`))
 let ids = prepareExtensions()
 if (!ids) {
   runAgentBrowser(['close'])
@@ -76,21 +96,38 @@ if (!ids) {
   if (!ids) throw new Error('extensions failed to load, check chrome://extensions')
 }
 
-if (styles.length) {
-  runAgentBrowser(['open', `chrome-extension://${ids.Stylus}/manage.html`])
-  for (const file of styles) {
-    const sourceCode = await readFile(file, 'utf8')
-    console.log(evaluateInPage(`API.usercss.install({ sourceCode: ${JSON.stringify(sourceCode)} }).then((s) => 'Stylus: installed ' + s.name)`))
-  }
+runAgentBrowser(['open', `chrome-extension://${ids.Stylus}/manage.html`])
+for (const file of styles) {
+  const sourceCode = await readFile(file, 'utf8')
+  console.log(evaluateInPage(`API.usercss.install({ sourceCode: ${JSON.stringify(sourceCode)} }).then((s) => 'Stylus: installed ' + s.name)`))
 }
+printNonEmpty(evaluateInPage(`(async () => {
+  const namespaces = new Set(${repoNamespaces})
+  const keys = new Set(${repoKeys})
+  const removed = []
+  for (const style of await API.styles.getAll()) {
+    const namespace = style.usercssData?.namespace
+    if (!namespaces.has(namespace) || keys.has(namespace + '\\n' + style.name)) continue
+    await API.styles.remove(style.id)
+    removed.push('Stylus: removed stale ' + style.name)
+  }
+  return removed.join('\\n')
+})()`))
 
-if (scripts.length) {
-  runAgentBrowser(['open', `chrome-extension://${ids.Violentmonkey}/options/index.html`])
-  for (const file of scripts) {
-    const code = await readFile(file, 'utf8')
-    console.log(evaluateInPage(`chrome.runtime.sendMessage({ cmd: 'ParseScript', data: { code: ${JSON.stringify(code)} } })
-      .then((r) => ['Violentmonkey: ' + r.update.message + ' ' + r.update.meta.name, ...(r.errors ?? [])].join('\\n'))`))
-  }
+runAgentBrowser(['open', `chrome-extension://${ids.Violentmonkey}/options/index.html`])
+for (const file of scripts) {
+  const code = await readFile(file, 'utf8')
+  console.log(evaluateInPage(`chrome.runtime.sendMessage({ cmd: 'ParseScript', data: { code: ${JSON.stringify(code)} } })
+    .then((r) => ['Violentmonkey: ' + r.update.message + ' ' + r.update.meta.name, ...(r.errors ?? [])].join('\\n'))`))
 }
+printNonEmpty(evaluateInPage(`(async () => {
+  const namespaces = new Set(${repoNamespaces})
+  const keys = new Set(${repoKeys})
+  const { scripts } = await chrome.runtime.sendMessage({ cmd: 'GetData', data: {} })
+  const stale = scripts.filter((s) => namespaces.has(s.meta.namespace) && !keys.has(s.meta.namespace + '\\n' + s.meta.name))
+  for (const script of stale) await chrome.runtime.sendMessage({ cmd: 'MarkRemoved', data: { id: script.props.id, removed: true } })
+  if (stale.length) await chrome.runtime.sendMessage({ cmd: 'RemoveScripts', data: stale.map((s) => s.props.id) })
+  return stale.map((s) => 'Violentmonkey: removed stale ' + s.meta.name).join('\\n')
+})()`))
 
 console.log(runAgentBrowser(['open', url]))
