@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Fandom UX
 // @namespace   github.com/teidesu/browser-customizations
-// @version     2.1.2
+// @version     2.1.3
 // @description Debloated Fandom wikis: compact layout, TOC sidebar with scroll spy, better search
 // @match       https://*.fandom.com/*
 // @grant       none
@@ -296,8 +296,9 @@ const suggestionRedirects = new Map()
 
 function applySuggestionImages() {
   for (const link of document.querySelectorAll('.search-app__suggestion-link')) {
+    const isQueryResult = !link.closest('.search-app__suggestions-list')?.previousElementSibling?.matches('.search-app__heading')
     const title = getLinkTitle(link)
-    const image = suggestionImages.get(title) ?? suggestionImages.get(suggestionRedirects.get(title))
+    const image = isQueryResult && (suggestionImages.get(title) ?? suggestionImages.get(suggestionRedirects.get(title)))
     if (image) {
       link.style.setProperty('--ux-thumb', `url("${image}")`)
       link.dataset.uxThumb = ''
