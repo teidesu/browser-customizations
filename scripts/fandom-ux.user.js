@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Fandom UX
 // @namespace   github.com/teidesu/browser-customizations
-// @version     2.0.3
+// @version     2.0.4
 // @description Debloated Fandom wikis: compact layout, TOC sidebar with scroll spy, better search
 // @match       https://*.fandom.com/*
 // @grant       none
@@ -58,7 +58,8 @@ const CSS = `
   }
 
   .resizable-container {
-    width: auto !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
     max-width: 1600px !important;
     margin: 0 auto !important;
     padding: 0 16px !important;
