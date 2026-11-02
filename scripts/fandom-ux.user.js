@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Fandom UX
 // @namespace   github.com/teidesu/browser-customizations
-// @version     2.0.5
+// @version     2.1.2
 // @description Debloated Fandom wikis: compact layout, TOC sidebar with scroll spy, better search
 // @match       https://*.fandom.com/*
 // @grant       none
@@ -29,6 +29,7 @@ const CSS = `
   .notifications-placeholder,
   .spotlight-dot,
   .spotlight-card,
+  .table-progress-tracking-anon-header,
   body:has(.global-action__item.sign-in) :is(.page-header__action-button[href="#articleComments"], #collections-save-button) {
     display: none !important;
   }
@@ -453,7 +454,57 @@ async function addResultThumbnails() {
   }
 }
 
+const PROGRESS_CHECKBOX_SELECTOR = '.table-progress-checkbox-cell input[type="checkbox"][data-table-id][data-tpt-row-id]'
+
+const isLoggedOut = () => !window.mw?.config.get('wgUserName')
+const getProgressKey = (input) => `ux-progress:${input.dataset.tableId}:${input.dataset.tptRowId}`
+
+function setProgressChecked(input, checked) {
+  const cell = input.closest('.table-progress-checkbox-cell')
+  input.checked = checked
+  cell.dataset.sortValue = checked ? '1' : '0'
+  // jquery.tablesorter reads jQuery's data cache, which Fandom also writes
+  window.jQuery?.(cell).data('sortValue', Number(checked))
+}
+
+function restoreProgressCheckbox(input) {
+  const checked = localStorage.getItem(getProgressKey(input)) === '1'
+  const sortValue = checked ? '1' : '0'
+  if (input.checked !== checked || input.closest('.table-progress-checkbox-cell').dataset.sortValue !== sortValue) {
+    setProgressChecked(input, checked)
+  }
+}
+
+function restoreLocalProgress() {
+  if (!isLoggedOut()) return
+  for (const input of document.querySelectorAll(PROGRESS_CHECKBOX_SELECTOR)) restoreProgressCheckbox(input)
+}
+
+function interceptProgressEvent(event) {
+  if (!event.target.closest?.('.table-progress-checkbox-cell') || !isLoggedOut()) return
+  event.stopImmediatePropagation()
+  if (event.type !== 'change' || !event.target.matches(PROGRESS_CHECKBOX_SELECTOR)) return
+
+  const key = getProgressKey(event.target)
+  const checked = event.target.checked
+  if (checked) localStorage.setItem(key, '1')
+  else localStorage.removeItem(key)
+  for (const input of document.querySelectorAll(PROGRESS_CHECKBOX_SELECTOR)) {
+    if (getProgressKey(input) === key) setProgressChecked(input, checked)
+  }
+}
+
 injectStyle()
+
+for (const type of ['click', 'change', 'input']) addEventListener(type, interceptProgressEvent, true)
+
+new MutationObserver((records) => {
+  if (!isLoggedOut()) return
+  for (const { target } of records) {
+    const input = target.matches('.table-progress-checkbox-cell') && target.querySelector(PROGRESS_CHECKBOX_SELECTOR)
+    if (input) restoreProgressCheckbox(input)
+  }
+}).observe(document, { subtree: true, attributes: true, attributeFilter: ['data-sort-value'] })
 
 if (/\/wiki\/Special:Search$/.test(location.pathname)) {
   const url = new URL(location.href)
@@ -473,7 +524,11 @@ new MutationObserver(() => {
   })
 }).observe(document, { childList: true, subtree: true })
 
-document.addEventListener('DOMContentLoaded', () => {
+function setupPage() {
   setupTocSpy()
   addResultThumbnails()
-})
+  restoreLocalProgress()
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupPage, { once: true })
+else setupPage()
