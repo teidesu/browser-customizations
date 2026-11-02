@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Game8 UX
 // @namespace   github.com/teidesu/browser-customizations
-// @version     1.0.0
+// @version     1.1.0
 // @description Game8 guides: debloat, wider and denser article layout, sticky table of contents
 // @match       https://game8.co/*
 // @grant       GM_addStyle
@@ -29,8 +29,38 @@ GM_addStyle(`
       width: auto;
       max-width: 1600px;
     }
+    .p-archiveBody__side {
+      display: none;
+    }
+    &.ux-side-open .p-archiveBody__side {
+      display: block;
+      position: fixed;
+      top: 55px;
+      bottom: 0;
+      left: 0;
+      z-index: 99;
+      overflow-y: auto;
+      background: inherit;
+      box-shadow: 0 0 24px rgb(0 0 0 / 0.4);
+    }
+    &.ux-side-open #gameMenuScrollArea {
+      position: static;
+      max-height: none;
+    }
+    .ux-side-toggle[aria-expanded="true"] {
+      color: var(--color-text-link, #3b82f6);
+    }
+    .p-rootHeader__catch > .p-gameSearch__container {
+      flex: 0 1 320px;
+      margin-left: auto;
+    }
+    .p-rootHeader__catch .p-gameSearch__form {
+      height: 36px;
+    }
+
     .p-archiveBody__main {
       flex: 1 1 auto;
+      border-left: none;
       width: auto;
       min-width: 0;
     }
@@ -169,5 +199,36 @@ function addToc() {
   update()
 }
 
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addToc, { once: true })
-else addToc()
+function setupHeader() {
+  const side = document.querySelector('.p-archiveBody__side')
+  const links = document.querySelector('.p-wikiGlobalHeader__links')
+  const search = side?.querySelector('.p-gameSearch__container')
+  if (!side || !links) return
+  if (search) links.after(search)
+
+  const toggle = document.createElement('button')
+  toggle.className = 'p-wikiGlobalHeader__action ux-side-toggle'
+  toggle.textContent = 'Menu'
+  toggle.setAttribute('aria-expanded', 'false')
+  links.prepend(toggle)
+
+  const setOpen = (open) => {
+    document.documentElement.classList.toggle('ux-side-open', open)
+    toggle.setAttribute('aria-expanded', String(open))
+  }
+  toggle.addEventListener('click', () => setOpen(!document.documentElement.classList.contains('ux-side-open')))
+  document.addEventListener('click', (event) => {
+    if (!side.contains(event.target) && !toggle.contains(event.target)) setOpen(false)
+  })
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setOpen(false)
+  })
+}
+
+function setupPage() {
+  setupHeader()
+  addToc()
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupPage, { once: true })
+else setupPage()
