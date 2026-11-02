@@ -1,6 +1,6 @@
 # browser-customizations
 
-Userscripts (`scripts/<name>.user.js`, for Violentmonkey) and userstyles (`styles/<name>.user.css`, UserCSS for Stylus). Plain files, no build step: the file in the repo is what gets installed.
+Userscripts (`scripts/<name>.user.js`, for Violentmonkey) and userstyles (`styles/<name>.user.{css,less,styl}`, UserCSS for Stylus). Plain files, no build step: the file in the repo is what gets installed.
 
 ## Writing
 

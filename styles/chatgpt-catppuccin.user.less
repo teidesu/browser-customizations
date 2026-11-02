@@ -1,0 +1,374 @@
+/* ==UserStyle==
+@name [desu] ChatGPT Catppuccin
+@namespace local.desu/chatgpt-catppuccin
+@homepageURL https://github.com/catppuccin/userstyles/tree/main/styles/chatgpt
+@version 2026.10.01-desu.3
+@supportURL https://github.com/catppuccin/userstyles/issues?q=is%3Aopen+is%3Aissue+label%3Achatgpt
+@description Soothing pastel theme for ChatGPT
+@author Catppuccin
+@license MIT
+
+@preprocessor  less
+@var select lightFlavor "Light Flavor" ["latte:Latte*", "frappe:Frappé", "macchiato:Macchiato", "mocha:Mocha"]
+@var select darkFlavor "Dark Flavor" ["latte:Latte", "frappe:Frappé", "macchiato:Macchiato", "mocha:Mocha*"]
+@var select accentColor "Accent" ["rosewater:Rosewater", "flamingo:Flamingo", "pink:Pink", "mauve:Mauve*", "red:Red", "maroon:Maroon", "peach:Peach", "yellow:Yellow", "green:Green", "teal:Teal", "blue:Blue", "sapphire:Sapphire", "sky:Sky", "lavender:Lavender", "subtext0:Gray"]
+==/UserStyle== */
+
+@import "https://userstyles.catppuccin.com/lib/std/v1.less";
+
+@-moz-document domain("chatgpt.com") {
+  // CodeMirror colors follow the Catppuccin CodeMirror port.
+
+  :root[data-theme="light"] {
+    #catppuccin(@lightFlavor);
+  }
+
+  :root[data-theme="dark"] {
+    #catppuccin(@darkFlavor);
+  }
+
+  #catppuccin(@flavor) {
+    #lib.palette();
+    #lib.defaults();
+
+    & {
+      --text-primary: @text;
+      --text-secondary: @subtext1;
+      --text-tertiary: @subtext0;
+      --text-quaternary: @overlay2;
+      --bg-primary: @base;
+      --bg-secondary: @surface0;
+      --bg-tertiary: @surface1;
+
+      --bg-secondary-surface: @mantle; // sidebar
+
+      --bg-elevated-primary: @base; // settings main panel
+      --bg-elevated-secondary: @mantle;
+
+      --bg-tooltip: @crust;
+
+      --main-surface-primary: @base;
+      --main-surface-secondary: @surface0;
+      --main-surface-tertiary: @surface1;
+      --interactive-bg-secondary-hover: @surface1;
+      --interactive-bg-secondary-press: @surface0;
+
+      --interactive-label-accent-default: @accent; // some dropdowns in settings
+
+      --border-light: @surface0;
+      --border-default: @surface1;
+      --border-medium: @surface2;
+      --interactive-border-focus: @overlay0;
+
+      --theme-user-msg-bg: @surface0;
+      --theme-user-msg-text: @text;
+      --theme-submit-btn-bg: @accent;
+      --theme-submit-btn-text: @base;
+
+      --theme-secondary-btn-bg: @surface1;
+      --theme-secondary-btn-text: @text;
+
+      --sidebar-surface: @mantle; // modal backgrounds
+      --sidebar-surface-primary: @mantle; // syntax highlighted code block backgrounds
+
+      --surface-hover: @surface0; // some button hovers
+
+      --icon-tertiary: @overlay2;
+
+      --text-status-error: @red;
+
+      --color-token-bg-primary: @base;
+      --color-token-bg-secondary: @mantle;
+      --color-token-bg-tertiary: @surface0;
+      --color-token-main-surface-primary: @base;
+      --color-token-main-surface-secondary: @surface0;
+      --color-token-main-surface-tertiary: @surface1;
+      --color-token-side-bar-background: @mantle;
+      --color-token-text-primary: @text;
+      --color-token-text-secondary: @subtext1;
+      --color-token-text-tertiary: @subtext0;
+      --color-token-foreground: @text;
+      --color-token-description-foreground: @subtext0;
+      --color-token-border-light: @surface0;
+      --color-token-border-default: @surface1;
+      --color-token-border-heavy: @surface2;
+      --color-token-border: @surface1;
+      --color-token-input-border: @surface2;
+      --color-token-interactive-border-focus: @overlay0;
+      --color-token-focus-border: @accent;
+      --color-token-interactive-bg-secondary-hover: @surface1;
+      --color-token-list-hover-background: fade(@surface0, 68%);
+      --color-token-dropdown-background: @mantle;
+      --color-token-dropdown-foreground: @text;
+      --color-token-text-link-foreground: @accent;
+      --color-token-text-code-block-background: @mantle;
+      --color-background-primary-soft: @surface0;
+      --color-background-primary-soft-active: @surface1;
+      --color-background-primary-soft-hover: @surface1;
+      --color-background-primary-ghost-hover: fade(@surface0, 68%);
+      --color-background-primary-ghost-active: fade(@surface0, 80%);
+      --color-background-primary-ghost-focus: fade(@surface0, 80%);
+      --color-background-secondary-soft: @surface1;
+      --color-background-secondary-soft-active: @surface1;
+      --color-background-secondary-soft-hover: @surface2;
+      --color-background-primary-solid: @text;
+      --color-background-primary-solid-hover: @subtext1;
+      --color-text-primary-solid: @base;
+      --color-text-secondary-solid: @text;
+      --color-text-primary: @text;
+      --color-text-secondary: @subtext1;
+      --color-text-tertiary: @subtext0;
+      --color-text-inverse: @base;
+      --color-surface-secondary: @mantle;
+      --color-surface-tertiary: @surface0;
+      --color-surface-card: @surface0;
+      --color-surface-elevated: @mantle;
+      --color-surface-elevated-secondary: @surface1;
+      --color-surface-recovery: @mantle;
+      --color-surface: @base;
+      --color-surface-canvas: @base;
+      --user-message-text-color: @text;
+      --codeblock-background-color: @mantle;
+      --color-background-composer-action-bar: @surface0;
+      --app-color-background-surface: @base;
+      --app-color-background-surface-under: @base;
+      --app-color-background-card: @surface0;
+      --app-color-background-elevated-primary: @mantle;
+      --app-color-background-elevated-primary-opaque: @mantle;
+      --app-color-background-elevated-secondary: @surface0;
+      --app-color-background-elevated-secondary-opaque: @surface0;
+      --app-color-background-control: @surface1;
+      --app-color-background-accent: fade(@accent, 20%);
+      --app-color-background-accent-hover: fade(@accent, 26%);
+      --app-color-background-accent-active: fade(@accent, 32%);
+      --app-color-background-button-primary: @text;
+      --app-color-background-button-primary-hover: @subtext1;
+      --app-color-background-button-primary-active: @subtext1;
+      --app-color-background-button-primary-inactive: @text;
+      --app-color-background-button-secondary: @surface1;
+      --app-color-background-button-secondary-hover: @surface2;
+      --app-color-background-button-secondary-active: @surface0;
+      --app-color-text-foreground: @text;
+      --app-color-text-foreground-secondary: @subtext1;
+      --app-color-text-foreground-tertiary: @subtext0;
+      --app-color-text-button-primary: @base;
+      --app-color-text-button-secondary: @text;
+      --app-color-text-primary-solid: @base;
+      --app-color-text-accent: @accent;
+      --app-color-text-on-accent: @base;
+      --app-color-accent-purple: @accent;
+      --app-color-accent-blue: @accent;
+      --app-color-icon-primary: @text;
+      --app-color-icon-secondary: @subtext1;
+      --app-color-icon-tertiary: @subtext0;
+      --app-color-icon-accent: @accent;
+      --app-color-border: @surface1;
+      --app-color-border-light: @surface0;
+      --app-color-border-heavy: @surface2;
+      --app-color-border-focus: @accent;
+      --wb-surface-primary: @base;
+      --wb-surface-secondary: @mantle;
+      --wb-text-primary: @text;
+      --wb-text-secondary: @subtext1;
+      --wb-text-tertiary: @subtext0;
+      --wb-border: @surface1;
+      --wb-border-hover: @surface2;
+      --wb-divider: @surface0;
+      --wb-focus: @accent;
+      --wb-interactive-secondary-hover: @surface0;
+      --codex-base-surface: @base;
+      --codex-base-ink: @text;
+      --codex-base-accent: @accent;
+      --color-chat-accent-blue: @accent;
+      --color-token-charts-blue: @accent;
+
+      .cm-editor,
+      [class*="CodeSurface-"] {
+        --color-codex-syntax-keyword: @mauve;
+        --color-codex-syntax-name: @blue;
+        --color-codex-syntax-variable: @blue;
+        --color-codex-syntax-attribute: @yellow;
+        --color-codex-syntax-literal: @peach;
+        --color-codex-syntax-string: @green;
+        --color-codex-syntax-comment: @overlay2;
+        --color-codex-syntax-error: @red;
+      }
+
+      [class*="CodeSurface-"] {
+        --color-surface: @mantle;
+        --color-text-primary: @text;
+        --codeblock-background-color: @mantle;
+
+        code[class*="CodeContent-"] {
+          background-color: transparent;
+          color: @text;
+        }
+      }
+
+      [aria-current="page"],
+      [data-app-action-sidebar-thread-selected="true"] {
+        background-color: fade(@surface0, 80%);
+      }
+
+      // chat input prompt border
+      --shadow-color-1: fade(@mantle, 50%);
+      --shadow-color-2: fade(@text, 80%);
+
+      .__menu-item[data-sidebar-item] {
+        --menu-item-highlighted: @surface0;
+      }
+
+      .__menu-item[data-color="danger"] {
+        --menu-item-highlighted: fade(@red, 20%);
+        --menu-item-active: fade(@red, 30%);
+        --menu-item-open: fade(@red, 30%);
+      }
+
+      /* Markdown */
+
+      /* Inline code */
+      code:not(pre > code, [class*="CodeSurface-"] code) {
+        background-color: @surface0;
+      }
+
+      code[class*="language-"],
+      pre[class*="language-"],
+      code.hljs {
+        color: @text !important;
+      }
+
+      /* Components */
+
+      .btn-primary {
+        background-color: @text;
+        color: @base;
+      }
+
+      .btn-purple {
+        color: @base;
+        background-color: @accent;
+
+        &:hover {
+          background-color: lighten(@accent, 5%);
+        }
+
+        &:focus, &:active {
+          background-color: darken(@accent, 5%);
+        }
+      }
+
+      .btn-danger-outline {
+        color: @red;
+        border-color: @red;
+      }
+
+      .btn-ghost {
+        &:not(:disabled) {
+          &:hover {
+            background-color: @surface0;
+          }
+        }
+      }
+
+      /* Dark Overrides */
+      .bg-token-bg-primary {
+        background-color: var(--bg-primary);
+      }
+      .bg-token-main-surface-primary {
+        background-color: var(--main-surface-primary);
+      }
+      .bg-token-sidebar-surface {
+        background-color: var(--sidebar-surface);
+      }
+
+      /* Tailwind Utilities */
+      .__tailwind-utility(@color, @shade, @value) {
+        .text-@{color}-@{shade},
+        .dark\:text-@{color}-@{shade} {
+          color: @value;
+        }
+        .bg-@{color}-@{shade},
+        .dark\:bg-@{color}-@{shade} {
+          background-color: @value;
+        }
+        .border-@{color}-@{shade} {
+          border-color: @value;
+        }
+        .radix-state-checked\:bg-@{color}-@{shade}[data-state="checked"] {
+          background-color: @value;
+        }
+      }
+
+      .__tailwind-utility(green, 600, @green); // confirmation toasts
+      .__tailwind-utility(red, 500, @red); // failure toasts
+      .__tailwind-utility(blue, 400, @accent); // toggled checkmarks
+      .__tailwind-utility(gray, 600, @overlay0); // untoggled checkmarks
+      .__tailwind-utility(gray, 500, @overlay2); // faint text in/and dividers
+
+      .text-white {
+        color: @base;
+      }
+
+      .bg-black {
+        background-color: @mantle;
+      }
+    }
+  }
+}
+
+@-moz-document domain("auth.openai.com") {
+  :root {
+    @media (prefers-color-scheme: light) {
+      #catppuccin(@lightFlavor);
+    }
+    @media (prefers-color-scheme: dark) {
+      #catppuccin(@darkFlavor);
+    }
+  }
+
+  #catppuccin(@flavor) {
+    #lib.palette();
+    #lib.defaults();
+
+    color: @text;
+
+    background-color: @base;
+    --main-page-background: @base;
+
+    // Logo
+    a[href="https://chatgpt.com"] > svg {
+      filter: @text-filter;
+    }
+
+    --text-primary: @text;
+    --text-secondary: @subtext1;
+    --text-tertiary: @subtext0;
+    --text-placeholder: @subtext0; // form field labels above the input (e.g. "Email" and "Password")
+
+    --accent-blue: @accent;
+    --link: @accent;
+
+    --border-medium: @surface2;
+
+    --button-primary-background: @text;
+    --button-primary-hover: @subtext1;
+    --button-text-on-primary: @base;
+
+    --button-outline-hover: @surface0;
+
+    --gray-100: @surface2; // divider lines
+
+    input {
+      color: @text;
+    }
+
+    [class*="_toggleVisibilityButton"]:where(:hover, :focus-visible)::before {
+      background-color: @surface0;
+    }
+
+    [data-overlay-container] [class*="_tooltip"] {
+      --tooltip-background-color: @mantle !important;
+      --tooltip-color: @text !important;
+    }
+  }
+}

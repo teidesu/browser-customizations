@@ -10,10 +10,10 @@ const extensions = [
 ]
 
 const [url, ...files] = process.argv.slice(2)
-const styles = files.filter((f) => f.endsWith('.user.css'))
+const styles = files.filter((f) => /\.user\.(css|less|styl)$/.test(f))
 const scripts = files.filter((f) => f.endsWith('.user.js'))
 if (!url || !files.length || styles.length + scripts.length !== files.length) {
-  console.error('usage: pnpm try <url> <file.user.js|file.user.css>...')
+  console.error('usage: pnpm try <url> <file.user.js|file.user.{css,less,styl}>...')
   process.exit(1)
 }
 
