@@ -1,0 +1,8 @@
+{
+  "name": "browser-customizations",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "try": "node tools/try.ts"
+  }
+}

@@ -1,0 +1,37 @@
+# browser-customizations
+
+Userscripts (`scripts/<name>.user.js`, for Violentmonkey) and userstyles (`styles/<name>.user.css`, UserCSS for Stylus). Plain files, no build step: the file in the repo is what gets installed.
+
+## Writing
+
+Userscript: standard `==UserScript==` header with `@name`, `@namespace`, `@version`, `@description`, `@match`, `@grant` (`none` if no GM APIs needed), `@run-at` when not idle.
+
+Userstyle: UserCSS header with `@name`, `@namespace`, `@version`, `@description`. Scope rules with `@-moz-document domain(...)` / `url-prefix(...)` / `regexp(...)`. Prefer `@preprocessor default`; `@var` is fine.
+
+Bump `@version` on every change to an existing file.
+
+Prefer userstyles when CSS alone does the job. Prefer stable selectors (ids, aria/data attributes, roles) over hashed class names; when hashed classes are the only option use `[class^="foo_"]`/`[class*="..."]`.
+
+## Live testing (mandatory)
+
+Always verify in a real browser before reporting done:
+
+```sh
+pnpm try <url> scripts/foo.user.js [styles/bar.user.css ...]
+```
+
+This launches the default `agent-browser` session with real Violentmonkey and Stylus (latest releases, downloaded once into `.extensions/`) and a persistent profile (`.browser-profile/`), installs/updates the given files in the extensions, then opens `<url>`. Rerun after every edit; reinstalling updates in place (matched by `@name` + `@namespace`). Install errors (bad metadata, parse errors) fail the command.
+
+Then inspect with `agent-browser` (load the `agent-browser` skill if unfamiliar):
+
+- `agent-browser console` for script logs, `agent-browser --json errors` for script exceptions (plain `errors` output prints them blank).
+- `agent-browser screenshot <path>` then Read it to look at the result. Use the scratchpad dir for screenshots. Check before/after when changing visuals.
+- `agent-browser eval '<js>'` for computed styles, DOM checks. It runs in the page world, so script-internal variables may not be visible there; verify via the DOM.
+- `agent-browser snapshot` / `click` / `pushstate` to exercise SPA navigation and dynamic content (most sites lazy-render, so test that the script survives re-renders).
+- `agent-browser set media dark` to check both color schemes when relevant.
+
+agent-browser needs to run outside the sandbox.
+
+The profile keeps everything installed so far. If a stale script/style interferes (e.g. after a rename), remove it via the extension UI (`chrome-extension://<id>/manage.html` for Stylus, `.../options/index.html` for Violentmonkey) or delete `.browser-profile/`.
+
+If a page needs login, ask the user to run `AGENT_BROWSER_HEADED=1 pnpm try <url> <file>` (after `agent-browser close`) and log in in the window; the profile keeps the session.
