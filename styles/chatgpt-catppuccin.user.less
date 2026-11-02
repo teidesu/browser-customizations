@@ -2,7 +2,7 @@
 @name [desu] ChatGPT Catppuccin
 @namespace local.desu/chatgpt-catppuccin
 @homepageURL https://github.com/catppuccin/userstyles/tree/main/styles/chatgpt
-@version 2026.10.01-desu.3
+@version 2026.10.01-desu.5
 @supportURL https://github.com/catppuccin/userstyles/issues?q=is%3Aopen+is%3Aissue+label%3Achatgpt
 @description Soothing pastel theme for ChatGPT
 @author Catppuccin
@@ -130,6 +130,9 @@
       --user-message-text-color: @text;
       --codeblock-background-color: @mantle;
       --color-background-composer-action-bar: @surface0;
+      --color-background-mode-toggle-track: @mantle;
+      --color-background-mode-toggle-selected: @surface0;
+      --color-border-mode-toggle-selected: transparent;
       --app-color-background-surface: @base;
       --app-color-background-surface-under: @base;
       --app-color-background-card: @surface0;
@@ -213,6 +216,14 @@
       // chat input prompt border
       --shadow-color-1: fade(@mantle, 50%);
       --shadow-color-2: fade(@text, 80%);
+
+      img[src*="/use-case-icons/"][src*="/gray/"] {
+        filter: @subtext0-filter;
+      }
+
+      #app-shell-sidebar [class*="divider-"]::after {
+        border-color: transparent;
+      }
 
       .__menu-item[data-sidebar-item] {
         --menu-item-highlighted: @surface0;
