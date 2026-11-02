@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Fandom UX
 // @namespace   github.com/teidesu/browser-customizations
-// @version     2.0.2
+// @version     2.0.3
 // @description Debloated Fandom wikis: compact layout, TOC sidebar with scroll spy, better search
 // @match       https://*.fandom.com/*
 // @grant       none
@@ -150,7 +150,7 @@ const CSS = `
     line-height: 1.35 !important;
   }
 
-  .search-app__suggestion-link {
+  .search-app__suggestions-list:has([data-ux-thumb]) .search-app__suggestion-link {
     position: relative;
     display: block;
     min-height: 32px;
@@ -158,7 +158,7 @@ const CSS = `
     align-content: center;
   }
 
-  .search-app__suggestion-link::before {
+  .search-app__suggestions-list:has([data-ux-thumb]) .search-app__suggestion-link::before {
     content: "";
     position: absolute;
     left: 0;
@@ -294,8 +294,13 @@ function applySuggestionImages() {
   for (const link of document.querySelectorAll('.search-app__suggestion-link')) {
     const title = getLinkTitle(link)
     const image = suggestionImages.get(title) ?? suggestionImages.get(suggestionRedirects.get(title))
-    if (image) link.style.setProperty('--ux-thumb', `url("${image}")`)
-    else link.style.removeProperty('--ux-thumb')
+    if (image) {
+      link.style.setProperty('--ux-thumb', `url("${image}")`)
+      link.dataset.uxThumb = ''
+    } else {
+      link.style.removeProperty('--ux-thumb')
+      delete link.dataset.uxThumb
+    }
   }
 }
 
