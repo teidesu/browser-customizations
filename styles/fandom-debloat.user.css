@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Fandom debloat
 @namespace      github.com/teidesu/browser-customizations
-@version        1.1.1
+@version        1.2.0
 @description    Denser, cleaner Fandom wikis: one compact header, no rails, full-width content
 @preprocessor   default
 ==/UserStyle== */
@@ -26,6 +26,14 @@
   #community-navigation {
     transform: translateY(100%) !important;
     transition: none !important;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  body {
+    background-color: var(--theme-page-background-color) !important;
   }
 
   .main-container {
