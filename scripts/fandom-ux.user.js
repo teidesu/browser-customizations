@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Fandom UX
 // @namespace   github.com/teidesu/browser-customizations
-// @version     2.0.4
+// @version     2.0.5
 // @description Debloated Fandom wikis: compact layout, TOC sidebar with scroll spy, better search
 // @match       https://*.fandom.com/*
 // @grant       none
@@ -27,6 +27,8 @@ const CSS = `
   #articleComments:has([class*="ArticleAnonymousComments_"]),
   #highlight__main-container,
   .notifications-placeholder,
+  .spotlight-dot,
+  .spotlight-card,
   body:has(.global-action__item.sign-in) :is(.page-header__action-button[href="#articleComments"], #collections-save-button) {
     display: none !important;
   }
