@@ -2,7 +2,7 @@
 @name [desu] ChatGPT Catppuccin
 @namespace local.desu/chatgpt-catppuccin
 @homepageURL https://github.com/catppuccin/userstyles/tree/main/styles/chatgpt
-@version 2026.10.01-desu.5
+@version 2026.10.01-desu.7
 @supportURL https://github.com/catppuccin/userstyles/issues?q=is%3Aopen+is%3Aissue+label%3Achatgpt
 @description Soothing pastel theme for ChatGPT
 @author Catppuccin
@@ -19,11 +19,11 @@
 @-moz-document domain("chatgpt.com") {
   // CodeMirror colors follow the Catppuccin CodeMirror port.
 
-  :root[data-theme="light"] {
+  [data-theme="light"] {
     #catppuccin(@lightFlavor);
   }
 
-  :root[data-theme="dark"] {
+  [data-theme="dark"] {
     #catppuccin(@darkFlavor);
   }
 
@@ -184,6 +184,61 @@
       --codex-base-accent: @accent;
       --color-chat-accent-blue: @accent;
       --color-token-charts-blue: @accent;
+      --app-color-background-shell: @crust;
+      --app-color-background-slate-elevated: @mantle;
+      --app-color-background-editor-opaque: @mantle;
+      --app-color-background-elevated-tertiary-opaque: @surface1;
+      --app-color-background-primary-inverse: @crust;
+      --app-color-foreground-application-menu: @text;
+      --app-color-text-secondary: @subtext1;
+      --app-color-text-button-tertiary: @subtext0;
+      --app-color-decoration-added: @green;
+      --app-color-decoration-deleted: @red;
+      --app-color-editor-added: fade(@green, 23%);
+      --app-color-editor-deleted: fade(@red, 23%);
+      --color-text: @text;
+      --color-text-mode-toggle-inactive: @subtext1;
+      --color-text-mode-toggle-primary: @text;
+      --color-text-mode-toggle-accent: @accent;
+      --color-text-composer-reference: @accent;
+      --color-background-composer-surface: @mantle;
+      --color-background-composer-primary: @accent;
+      --color-text-composer-primary: @base;
+      --color-background-user-message: @surface0;
+      --color-text-user-message: @text;
+      --color-background-text-selection: fade(@accent, 35%);
+      --color-background-attribution-highlight: fade(@accent, 35%);
+      --color-background-callout-surface: @surface1;
+      --color-background-control-opaque: @surface0;
+      --color-background-secondary-ghost-hover: @surface1;
+      --color-background-button-outline-hover: @surface0;
+      --color-text-button-outline: @text;
+      --dp-surface: @mantle;
+      --dp-divider: @surface0;
+      --color-accent: @accent;
+      --color-text-on-accent: @base;
+      --color-background-accent-solid: @accent;
+      --color-background-accent-solid-hover: lighten(@accent, 5%);
+      --color-background-accent-solid-active: darken(@accent, 5%);
+      --color-text-accent-solid: @base;
+      --color-text-accent: @accent;
+      --color-text-accent-hover: lighten(@accent, 5%);
+      --color-text-accent-soft: @accent;
+      --color-ring-accent: @accent;
+      --color-border-accent-outline: @accent;
+      --color-background-accent-soft-alpha: fade(@accent, 10%);
+      --color-background-accent-soft-alpha-hover: fade(@accent, 17%);
+      --color-background-accent-soft-alpha-active: fade(@accent, 25%);
+      --link-primary-text-color: @accent;
+      --link-primary-text-color-hover: @accent;
+
+      .sidebar-navigation {
+        --color-surface: @mantle;
+      }
+
+      [data-composer-surface-variant="default"] {
+        --composer-layout-surface-background: var(--color-background-composer-surface);
+      }
 
       .cm-editor,
       [class*="CodeSurface-"] {
@@ -206,6 +261,11 @@
           background-color: transparent;
           color: @text;
         }
+      }
+
+      :has(> .chatgpt-code-scrollport) {
+        --color-surface: @mantle;
+        --color-background-secondary-soft-alpha: transparent;
       }
 
       [aria-current="page"],
@@ -238,7 +298,7 @@
       /* Markdown */
 
       /* Inline code */
-      code:not(pre > code, [class*="CodeSurface-"] code) {
+      code:not(pre > code, [class*="CodeSurface-"] code, .chatgpt-code-scrollport code) {
         background-color: @surface0;
       }
 
