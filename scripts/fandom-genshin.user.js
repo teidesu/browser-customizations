@@ -1,7 +1,9 @@
 // ==UserScript==
 // @name        Fandom Genshin
 // @namespace   github.com/teidesu/browser-customizations
-// @version     1.0.0
+// @downloadURL https://github.com/teidesu/browser-customizations/raw/main/scripts/fandom-genshin.user.js
+// @updateURL   https://github.com/teidesu/browser-customizations/raw/main/scripts/fandom-genshin.user.js
+// @version     1.0.1
 // @description Genshin Impact Fandom wiki: links to matching Game8 guides and HoYoWiki entries, quick searches
 // @match       https://genshin-impact.fandom.com/wiki/*
 // @grant       GM_xmlhttpRequest

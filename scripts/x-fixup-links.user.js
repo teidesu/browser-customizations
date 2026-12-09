@@ -1,7 +1,9 @@
 // ==UserScript==
 // @name        X Fixup Links
 // @namespace   github.com/teidesu/browser-customizations
-// @version     1.0.0
+// @downloadURL https://github.com/teidesu/browser-customizations/raw/main/scripts/x-fixup-links.user.js
+// @updateURL   https://github.com/teidesu/browser-customizations/raw/main/scripts/x-fixup-links.user.js
+// @version     1.0.1
 // @description X: "Copy link" copies fixupx.com links without a/s params
 // @match       https://x.com/*
 // @grant       none

@@ -1,7 +1,9 @@
 // ==UserScript==
 // @name        Fandom UX
 // @namespace   github.com/teidesu/browser-customizations
-// @version     2.3.0
+// @downloadURL https://github.com/teidesu/browser-customizations/raw/main/scripts/fandom-ux.user.js
+// @updateURL   https://github.com/teidesu/browser-customizations/raw/main/scripts/fandom-ux.user.js
+// @version     2.3.1
 // @description Debloated Fandom wikis: compact layout, TOC sidebar with scroll spy, better search
 // @match       https://*.fandom.com/*
 // @grant       none

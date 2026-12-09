@@ -1,7 +1,9 @@
 // ==UserScript==
 // @name        Game8 UX
 // @namespace   github.com/teidesu/browser-customizations
-// @version     1.1.0
+// @downloadURL https://github.com/teidesu/browser-customizations/raw/main/scripts/game8-ux.user.js
+// @updateURL   https://github.com/teidesu/browser-customizations/raw/main/scripts/game8-ux.user.js
+// @version     1.1.1
 // @description Game8 guides: debloat, wider and denser article layout, sticky table of contents
 // @match       https://game8.co/*
 // @grant       GM_addStyle

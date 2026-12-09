@@ -4,9 +4,9 @@ Userscripts (`scripts/<name>.user.js`, for Violentmonkey) and userstyles (`style
 
 ## Writing
 
-Userscript: standard `==UserScript==` header with `@name`, `@namespace`, `@version`, `@description`, `@match`, `@grant` (`none` if no GM APIs needed), `@run-at` when not idle.
+Userscript: standard `==UserScript==` header with `@name`, `@namespace` (`github.com/teidesu/browser-customizations`), `@downloadURL` + `@updateURL` (`https://github.com/teidesu/browser-customizations/raw/main/<path>`), `@version`, `@description`, `@match`, `@grant` (`none` if no GM APIs needed), `@run-at` when not idle.
 
-Userstyle: UserCSS header with `@name`, `@namespace`, `@version`, `@description`. Scope rules with `@-moz-document domain(...)` / `url-prefix(...)` / `regexp(...)`. Prefer `@preprocessor default`; `@var` is fine.
+Userstyle: UserCSS header with `@name`, `@namespace` (same as userscripts), `@updateURL` (same raw URL scheme), `@version`, `@description`. Scope rules with `@-moz-document domain(...)` / `url-prefix(...)` / `regexp(...)`. Prefer `@preprocessor default`; `@var` is fine.
 
 Bump `@version` on every change to an existing file.
 
